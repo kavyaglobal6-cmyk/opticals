@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalimar Opticals | Premium Eyewear</title>
+<style>
+:root{
+  --bg:#fff;
+  --text:#171717;
+  --muted:#6b6b6b;
+  --card:#f7f7f5;
+  --border:#e7e7e7;
+  --accent:#111;
+  --white:#fff;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+[data-theme="dark"]{
+  --bg:#111;
+  --text:#f5f5f5;
+  --muted:#aaa;
+  --card:#1b1b1b;
+  --border:#333;
+  --accent:#fff;
+  --white:#111;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+html{
+  scroll-behavior:smooth;
+}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+a{
+  color:inherit;
+  text-decoration:none;
+}
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+.container{
+  width:min(1180px,92%);
+  margin:auto;
+}
+/* ================= HEADER ================= */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.navbar{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+.logo{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{
+  display:block;
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.menu{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+.menu a{
+  font-size:14px;
+  font-weight:600;
+  transition:.2s;
+}
+.menu a:hover{
+  opacity:.55;
+}
+.actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.icon-btn{
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.count{
+  position:absolute;
+  top:-4px;
+  right:-3px;
+  background:#d92727;
+  color:#fff;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  font-size:10px;
+  display:grid;
+  place-items:center;
+}
+.search-box{
+  position:absolute;
+  top:76px;
+  left:0;
+  width:100%;
+  padding:15px;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  display:none;
+}
+.search-box.active{
+  display:block;
+}
+.search-box input{
+  width:min(700px,100%);
+  display:block;
+  margin:auto;
+  padding:14px 18px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+}
+.mobile-menu{
+  display:none;
+}
+/* ================= HERO ================= */
+.hero{
+  position:relative;
+  height:520px;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .8s;
+}
+.slide.active{
+  opacity:1;
+}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.slide-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.05));
+  display:flex;
+  align-items:center;
+}
+.slide-content{
+  color:#fff;
+  width:min(1180px,92%);
+  margin:auto;
+}
+.slide-content h1{
+  font-size:clamp(38px,6vw,70px);
+  max-width:650px;
+  line-height:1;
+  margin-bottom:18px;
+}
+.slide-content p{
+  font-size:18px;
+  margin-bottom:25px;
+}
+.btn{
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:5px;
+  border:none;
+  font-weight:700;
+  background:#111;
+  color:#fff;
+}
+.btn.light{
+  background:#fff;
+  color:#111;
+}
+.slider-controls{
+  position:absolute;
+  bottom:25px;
+  right:5%;
+  display:flex;
+  gap:8px;
+}
+.dot{
+  width:35px;
+  height:4px;
+  border:0;
+  background:#ffffff70;
+}
+.dot.active{
+  background:#fff;
+}
+/* ================= SECTION ================= */
+section{
+  padding:80px 0;
+}
+.section-title{
+  text-align:center;
+  margin-bottom:40px;
+}
+.section-title h2{
+  font-size:36px;
+  margin-bottom:10px;
+}
+.section-title p{
+  color:var(--muted);
+}
+/* ================= CATEGORIES ================= */
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.category{
+  position:relative;
+  height:250px;
+  overflow:hidden;
+  border-radius:12px;
+  cursor:pointer;
+}
+.category img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+.category:hover img{
+  transform:scale(1.08);
+}
+.category-name{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:25px 15px 18px;
+  color:#fff;
+  font-size:20px;
+  font-weight:700;
+  background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
+/* ================= PRODUCTS ================= */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.product{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+}
+.product-img{
+  height:280px;
+  background:#eee;
+  position:relative;
+  overflow:hidden;
+}
+.product-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+.product:hover .product-img img{
+  transform:scale(1.05);
+}
+.wish{
+  position:absolute;
+  right:14px;
+  top:14px;
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:50%;
+  background:#fff;
+  font-size:19px;
+}
+.wish.active{
+  color:#e21e35;
+}
+.product-info{
+  padding:20px;
+}
+.product-info h3{
+  font-size:18px;
+  margin-bottom:7px;
+}
+.product-info p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:12px;
+}
+.price{
+  font-weight:800;
+  font-size:18px;
+  margin-bottom:15px;
+}
+.product-bottom{
+  display:flex;
+  gap:10px;
+}
+.cart-btn{
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:5px;
+  background:var(--accent);
+  color:var(--bg);
+  font-weight:700;
+}
+.collection-products{
+  display:none;
+}
+.collection-products.active{
+  display:block;
+}
+.collection-close{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:20px;
+}
+.collection-close button{
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  padding:10px 16px;
+  border-radius:5px;
+}
+/* ================= PROMISE ================= */
+.promise{
+  background:var(--card);
+}
+.promise-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+.promise-card{
+  text-align:center;
+  padding:25px;
+}
+.promise-icon{
+  font-size:35px;
+  margin-bottom:15px;
+}
+.promise-card h3{
+  margin-bottom:8px;
+}
+.promise-card p{
+  color:var(--muted);
+  font-size:14px;
+}
+/* ================= DIFFERENCE ================= */
+.diff-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.diff-card{
+  padding:28px;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.diff-card h3{
+  margin-bottom:10px;
+}
+.diff-card p{
+  color:var(--muted);
+  line-height:1.6;
+}
+/* ================= TESTIMONIALS ================= */
+.testimonial-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.testimonial{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+}
+.testimonial p{
+  line-height:1.7;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+.person{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.avatar{
+  width:45px;
+  height:45px;
+  background:var(--accent);
+  color:var(--bg);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-weight:bold;
+}
+/* ================= VISIT ================= */
+.visit{
+  background:var(--card);
+}
+.visit-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+.visit h2{
+  font-size:38px;
+  margin-bottom:15px;
+}
+.visit p{
+  color:var(--muted);
+  line-height:1.7;
+}
+.info{
+  margin-top:25px;
+}
+.info-item{
+  margin-bottom:20px;
+}
+.info-item h4{
+  margin-bottom:5px;
+}
+.info-item p{
+  color:var(--muted);
+}
+.form{
+  background:var(--bg);
+  padding:30px;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+.form h3{
+  margin-bottom:20px;
+}
+.form input,
+.form select{
+  width:100%;
+  padding:14px;
+  margin-bottom:12px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+.form button{
+  width:100%;
+}
+/* ================= FOOTER ================= */
+footer{
+  background:#111;
+  color:#fff;
+  padding:60px 0 25px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1.5fr;
+  gap:40px;
+  margin-bottom:40px;
+}
+footer h3{
+  margin-bottom:15px;
+}
+footer p,
+footer a{
+  color:#aaa;
+  line-height:1.8;
+  font-size:14px;
+}
+.footer-links{
+  display:flex;
+  flex-direction:column;
+}
+.copyright{
+  border-top:1px solid #333;
+  padding-top:20px;
+  text-align:center;
+  color:#777;
+  font-size:13px;
+}
+/* ================= TOAST ================= */
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#111;
+  color:#fff;
+  padding:14px 20px;
+  border-radius:7px;
+  transform:translateY(100px);
+  opacity:0;
+  transition:.3s;
+  z-index:3000;
+}
+.toast.show{
+  transform:translateY(0);
+  opacity:1;
+}
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .menu{
+    display:none;
+  }
+  .mobile-menu{
+    display:block;
+  }
+  .navbar{
+    height:68px;
+  }
+  .actions{
+    gap:5px;
+  }
+  .icon-btn{
+    width:36px;
+    height:36px;
+  }
+  .hero{
+    height:430px;
+  }
+  .category-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .product-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .promise-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .diff-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .testimonial-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .footer-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+@media(max-width:600px){
+  section{
+    padding:55px 0;
+  }
+  .logo{
+    font-size:19px;
+  }
+  .logo span{
+    font-size:8px;
+  }
+  .actions .icon-btn:nth-child(2){
+    display:none;
+  }
+  .hero{
+    height:400px;
+  }
+  .slide-content h1{
+    font-size:40px;
+  }
+  .slide-content p{
+    font-size:15px;
+  }
+  .category-grid,
+  .product-grid,
+  .promise-grid,
+  .diff-grid,
+  .testimonial-grid,
+  .visit-grid,
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+  .product-img{
+    height:260px;
+  }
+  .section-title h2{
+    font-size:29px;
+  }
+  .category{
+    height:220px;
+  }
+  .visit h2{
+    font-size:30px;
+  }
+}
+</style>
+</head>
+<body>
+<!-- ================= HEADER ================= -->
+<header>
+<div class="container navbar">
+  <a href="#home" class="logo">
+    SHALIMAR
+    <span>PREMIUM OPTICALS</span>
+  </a>
+  <nav>
+    <ul class="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <button class="icon-btn" onclick="toggleSearch()" title="Search">
+      🔍
+    </button>
+    <button class="icon-btn" onclick="showWishlist()" title="Wishlist">
+      ♡
+      <span class="count" id="wishCount">0</span>
+    </button>
+    <button class="icon-btn" onclick="toggleTheme()" title="Theme">
+      ☼
+    </button>
+    <button class="icon-btn" onclick="showCart()" title="Cart">
+      🛒
+      <span class="count" id="cartCount">0</span>
+    </button>
+    <button class="icon-btn mobile-menu" onclick="mobileNav()">
+      ☰
+    </button>
+  </div>
+</div>
+<div class="search-box" id="searchBox">
+  <input
+    type="search"
+    id="searchInput"
+    placeholder="Search eyeglasses, sunglasses, lenses..."
+    oninput="searchProducts()"
+  >
+</div>
+</header>
+<!-- ================= HOME ================= -->
+<main id="home">
+<!-- HERO -->
+<div class="hero">
+  <div class="slide active">
+    <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1800&q=80">
+    <div class="slide-overlay">
+      <div class="slide-content">
+        <h1>See the Difference.</h1>
+        <p>Premium eyewear designed for your everyday style.</p>
+        <a href="#shop" class="btn light">Shop Now</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1800&q=80">
+    <div class="slide-overlay">
+      <div class="slide-content">
+        <h1>Premium Frames.</h1>
+        <p>Discover our latest international collections.</p>
+        <a href="#collections" class="btn light">Explore Collections</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1800&q=80">
+    <div class="slide-overlay">
+      <div class="slide-content">
+        <h1>Style Meets Vision.</h1>
+        <p>Expert guidance and premium eye care.</p>
+        <a href="#contact" class="btn light">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1800&q=80">
+    <div class="slide-overlay">
+      <div class="slide-content">
+        <h1>Luxury You Can Trust.</h1>
+        <p>Serving Jamshedpur for over 25 years.</p>
+        <a href="#about" class="btn light">Discover Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="slider-controls">
+    <button class="dot active" onclick="goSlide(0)"></button>
+    <button class="dot" onclick="goSlide(1)"></button>
+    <button class="dot" onclick="goSlide(2)"></button>
+    <button class="dot" onclick="goSlide(3)"></button>
+  </div>
+</div>
+<!-- SHOP BY CATEGORY -->
+<section>
+<div class="container">
+<div class="section-title">
+  <h2>Shop by Category</h2>
+  <p>Find the perfect eyewear for every occasion.</p>
+</div>
+<div class="category-grid">
+  <div class="category" onclick="filterCategory('Eyeglasses')">
+    <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Eyeglasses</div>
+  </div>
+  <div class="category" onclick="filterCategory('Sunglasses')">
+    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Sunglasses</div>
+  </div>
+  <div class="category" onclick="filterCategory('Kids')">
+    <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Kids Eyewear</div>
+  </div>
+  <div class="category" onclick="filterCategory('Contact Lenses')">
+    <img src="https://images.unsplash.com/photo-1616082180030-4e9b4f8e1b4b?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Contact Lenses</div>
+  </div>
+</div>
+</div>
+</section>
+<!-- BESTSELLERS -->
+<section id="shop">
+<div class="container">
+<div class="section-title">
+  <h2>Bestsellers</h2>
+  <p>Our most loved eyewear.</p>
+</div>
+<div class="product-grid" id="productGrid"></div>
+</div>
+</section>
+<!-- OUR PROMISE -->
+<section class="promise">
+<div class="container">
+<div class="section-title">
+  <h2>Our Promise</h2>
+</div>
+<div class="promise-grid">
+<div class="promise-card">
+  <div class="promise-icon">🚚</div>
+  <h3>On-Time Delivery</h3>
+  <p>Pan-India shipping you can trust</p>
+</div>
+<div class="promise-card">
+  <div class="promise-icon">✓</div>
+  <h3>100% Quality</h3>
+  <p>Hand-selected premium grades</p>
+</div>
+<div class="promise-card">
+  <div class="promise-icon">📦</div>
+  <h3>Hygienic Packing</h3>
+  <p>Food-grade sealed freshness</p>
+</div>
+<div class="promise-card">
+  <div class="promise-icon">✨</div>
+  <h3>Fresh & Premium</h3>
+  <p>From trusted sources to your home</p>
+</div>
+</div>
+</div>
+</section>
+<!-- COLLECTIONS -->
+<section id="collections">
+<div class="container">
+<div class="section-title">
+  <h2>Collections</h2>
+  <p>Explore our carefully selected eyewear collections.</p>
+</div>
+<div id="collectionCards" class="category-grid">
+  <div class="category" onclick="openCollection('Classic')">
+    <img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Classic Collection</div>
+  </div>
+  <div class="category" onclick="openCollection('Premium')">
+    <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Premium Collection</div>
+  </div>
+  <div class="category" onclick="openCollection('Designer')">
+    <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Designer Collection</div>
+  </div>
+  <div class="category" onclick="openCollection('Kids')">
+    <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&q=80">
+    <div class="category-name">Kids Collection</div>
+  </div>
+</div>
+<div id="collectionProducts" class="collection-products">
+  <div class="collection-close">
+    <button onclick="closeCollection()">✕ Close Collection</button>
+  </div>
+  <div class="product-grid" id="collectionProductGrid"></div>
+</div>
+</div>
+</section>
+<!-- DIFFERENCE -->
+<section id="about">
+<div class="container">
+<div class="section-title">
+  <h2>The Difference You Can See</h2>
+  <p>
+    Experience eyewear shopping the way it should be —
+    premium, personal & trustworthy.
+  </p>
+</div>
+<div class="diff-grid">
+<div class="diff-card">
+  <h3>Premium Quality</h3>
+  <p>Authentic branded products with quality assurance</p>
+</div>
+<div class="diff-card">
+  <h3>Latest Designs</h3>
+  <p>Newest collections from top international brands</p>
+</div>
+<div class="diff-card">
+  <h3>Affordable Prices</h3>
+  <p>Best-in-class pricing without compromise</p>
+</div>
+<div class="diff-card">
+  <h3>Expert Guidance</h3>
+  <p>Certified opticians to help you choose right</p>
+</div>
+<div class="diff-card">
+  <h3>Fast Delivery</h3>
+  <p>Same-day delivery available in Jamshedpur</p>
+</div>
+<div class="diff-card">
+  <h3>25+ Years of Trust</h3>
+  <p>Serving Mango, Jamshedpur for over 25 years</p>
+</div>
+</div>
+</div>
+</section>
+<!-- TESTIMONIALS -->
+<section>
+<div class="container">
+<div class="section-title">
+  <h2>Loved by Jamshedpur</h2>
+  <p>Real stories from our happy customers across the city.</p>
+</div>
+<div class="testimonial-grid">
+<div class="testimonial">
+<p>"Best optical shop in Jamshedpur! Got my progressive lenses here and the team explained everything in detail. Highly recommended."</p>
+<div class="person">
+<div class="avatar">A</div>
+<div><strong>Anjali Sharma</strong><small>Mango, Jamshedpur</small></div>
+</div>
+</div>
+<div class="testimonial">
+<p>"Excellent collection of designer sunglasses at very reasonable prices. The staff is knowledgeable and friendly. My go-to place for eyewear."</p>
+<div class="person">
+<div class="avatar">R</div>
+<div><strong>Rakesh Verma</strong><small>Sakchi</small></div>
+</div>
+</div>
+<div class="testimonial">
+<p>"Got my eye test done and ordered new spectacles. They were delivered to my home the same evening! Premium service, premium quality."</p>
+<div class="person">
+<div class="avatar">P</div>
+<div><strong>Priya Singh</strong><small>Bistupur</small></div>
+</div>
+</div>
+<div class="testimonial">
+<p>"Trusted them for over 5 years now. Authentic brands, perfect fitting and superb customer service. Truly a luxury experience."</p>
+<div class="person">
+<div class="avatar">M</div>
+<div><strong>Mohammed Aslam</strong><small>Mango</small></div>
+</div>
+</div>
+<div class="testimonial">
+<p>"Bought contact lenses for the first time and they guided me patiently through everything. Very professional and caring team."</p>
+<div class="person">
+<div class="avatar">N</div>
+<div><strong>Neha Gupta</strong><small>Telco</small></div>
+</div>
+</div>
+<div class="testimonial">
+<p>"Got blue cut lenses for my kid. Great quality and the kids' frame collection is amazing. Worth every rupee."</p>
+<div class="person">
+<div class="avatar">S</div>
+<div><strong>Suresh Kumar</strong><small>Adityapur</small></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VISIT US -->
+<section class="visit" id="contact">
+<div class="container">
+<div class="visit-grid">
+<div>
+<h2>Come Experience the Difference</h2>
+<p>
+Step into our store in Mango, Jamshedpur —
+or reach out anytime, we're here for you.
+</p>
+<div class="info">
+<div class="info-item">
+<h4>📍 Our Store</h4>
+<p>
+Amardeep Centre, Main Road (Below Canara Bank),
+Jawahar Nagar, Mango, Jamshedpur,
+Jharkhand – 831012
+</p>
+</div>
+<div class="info-item">
+<h4>📞 Call Us</h4>
+<p>+91 94311 66520</p>
+</div>
+<div class="info-item">
+<h4>💬 WhatsApp</h4>
+<p>Chat with Us</p>
+</div>
+<div class="info-item">
+<h4>🕒 Business Hours</h4>
+<p>Mon – Sat: 10:00 AM – 9:00 PM</p>
+<p>Sunday: 11:00 AM – 6:00 PM</p>
+</div>
+</div>
+</div>
+<div class="form">
+<h3>Book an Appointment</h3>
+<p style="margin-bottom:20px">
+We'll confirm via WhatsApp
+</p>
+<input id="name" type="text" placeholder="Your Name">
+<input id="phone" type="tel" placeholder="Phone Number">
+<select id="service">
+<option value="">What service do you need?</option>
+<option>Eye Test</option>
+<option>Eyeglasses</option>
+<option>Sunglasses</option>
+<option>Contact Lenses</option>
+<option>Frame Consultation</option>
+</select>
+<button class="btn" onclick="sendWhatsApp()">
+Send via WhatsApp
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ================= FOOTER ================= -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<h3>Shalimar</h3>
+<p>
+Premium Opticals
+</p>
+<p>
+Jamshedpur's trusted optical destination for premium
+eyeglasses, designer sunglasses, contact lenses and
+expert eye care for over 25 years.
+</p>
+</div>
+<div>
+<h3>Explore</h3>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="#collections">Collections</a>
+</div>
+</div>
+<div>
+<h3>Services</h3>
+<div class="footer-links">
+<a href="#contact">Eye Test</a>
+<a href="#contact">Eyeglasses</a>
+<a href="#contact">Contact Lenses</a>
+<a href="#contact">Reviews</a>
+</div>
+</div>
+<div>
+<h3>Reach Us</h3>
+<p>Amardeep Centre, Main Road, Mango, Jamshedpur – 831012</p>
+<p>+91 94311 66520</p>
+<p>info@shalimaropticals.in</p>
+</div>
+</div>
+<div class="copyright">
+© 2026 Shalimar Opticals. All rights reserved.<br>
+Crafted with care in Jamshedpur
+</div>
+</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+/* ================= PRODUCTS ================= */
+const products = [
+{
+ id:1,
+ name:"Classic Black Frame",
+ category:"Eyeglasses",
+ collection:"Classic",
+ price:2499,
+ image:"https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:2,
+ name:"Premium Gold Frame",
+ category:"Eyeglasses",
+ collection:"Premium",
+ price:3999,
+ image:"https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:3,
+ name:"Designer Black Sunglasses",
+ category:"Sunglasses",
+ collection:"Designer",
+ price:4999,
+ image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:4,
+ name:"Classic Metal Frame",
+ category:"Eyeglasses",
+ collection:"Classic",
+ price:2999,
+ image:"https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:5,
+ name:"Luxury Blue Frame",
+ category:"Eyeglasses",
+ collection:"Premium",
+ price:5499,
+ image:"https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:6,
+ name:"Kids Colour Frame",
+ category:"Kids",
+ collection:"Kids",
+ price:1999,
+ image:"https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:7,
+ name:"Aviator Sunglasses",
+ category:"Sunglasses",
+ collection:"Designer",
+ price:4499,
+ image:"https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:8,
+ name:"Premium Silver Frame",
+ category:"Eyeglasses",
+ collection:"Premium",
+ price:3599,
+ image:"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=80"
+},
+{
+ id:9,
+ name:"Kids Premium Frame",
+ category:"Kids",
+ collection:"Kids",
+ price:2299,
+ image:"https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80"
+}
+];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+/* ================= RENDER PRODUCTS ================= */
+function renderProducts(list=products){
+const grid=document.getElementById("productGrid");
+grid.innerHTML=list.map(productCard).join("");
+updateCounts();
+}
+function productCard(p){
+const wished=wishlist.includes(p.id);
+return `
+<div class="product">
+<div class="product-img">
+<img src="${p.image}" alt="${p.name}">
+<button
+class="wish ${wished?'active':''}"
+onclick="toggleWishlist(${p.id})">
+${wished?'♥':'♡'}
+</button>
+</div>
+<div class="product-info">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<div class="price">
+₹${p.price.toLocaleString("en-IN")}
+</div>
+<div class="product-bottom">
+<button class="cart-btn"
+onclick="addToCart(${p.id})">
+Add to Cart
+</button>
+</div>
+</div>
+</div>
+`;
+}
+/* ================= CART ================= */
+function addToCart(id){
+const existing=cart.find(item=>item.id===id);
+if(existing){
+existing.qty++;
+}else{
+cart.push({id:id,qty:1});
+}
+localStorage.setItem("cart",JSON.stringify(cart));
+updateCounts();
+showToast("Product added to cart");
+}
+function updateCounts(){
+const cartTotal=cart.reduce((sum,item)=>sum+item.qty,0);
+document.getElementById("cartCount").textContent=cartTotal;
+document.getElementById("wishCount").textContent=wishlist.length;
+}
+/* ================= WISHLIST ================= */
+function toggleWishlist(id){
+if(wishlist.includes(id)){
+wishlist=wishlist.filter(x=>x!==id);
+showToast("Removed from wishlist");
+}else{
+wishlist.push(id);
+showToast("Added to wishlist");
+}
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+renderProducts();
+}
+function showWishlist(){
+if(wishlist.length===0){
+showToast("Your wishlist is empty");
+return;
+}
+const names=wishlist
+.map(id=>products.find(p=>p.id===id)?.name)
+.filter(Boolean)
+.join(", ");
+alert("Wishlist:\n\n"+names);
+}
+/* ================= CART VIEW ================= */
+function showCart(){
+if(cart.length===0){
+showToast("Your cart is empty");
+return;
+}
+let message="Your Cart\n\n";
+let total=0;
+cart.forEach(item=>{
+const p=products.find(x=>x.id===item.id);
+if(p){
+const amount=p.price*item.qty;
+total+=amount;
+message+=`${p.name} × ${item.qty} = ₹${amount}\n`;
+}
+});
+message+=`\nTotal = ₹${total}`;
+alert(message);
+}
+/* ================= SEARCH ================= */
+function toggleSearch(){
+document
+.getElementById("searchBox")
+.classList.toggle("active");
+}
+function searchProducts(){
+const q=document
+.getElementById("searchInput")
+.value
+.toLowerCase()
+.trim();
+if(!q){
+renderProducts(products);
+return;
+}
+const result=products.filter(p=>
+p.name.toLowerCase().includes(q) ||
+p.category.toLowerCase().includes(q) ||
+p.collection.toLowerCase().includes(q)
+);
+renderProducts(result);
+document
+.getElementById("shop")
+.scrollIntoView();
+}
+/* ================= CATEGORY ================= */
+function filterCategory(category){
+const result=products.filter(
+p=>p.category===category
+);
+renderProducts(result);
+document
+.getElementById("shop")
+.scrollIntoView({
+behavior:"smooth"
+});
+showToast(category+" products");
+}
+/* ================= COLLECTION ================= */
+function openCollection(collection){
+const result=products.filter(
+p=>p.collection===collection
+);
+document.getElementById("collectionCards").style.display="none";
+const area=document.getElementById("collectionProducts");
+area.classList.add("active");
+document.getElementById("collectionProductGrid").innerHTML=
+result.map(productCard).join("");
+area.scrollIntoView({
+behavior:"smooth"
+});
+}
+function closeCollection(){
+document
+.getElementById("collectionProducts")
+.classList.remove("active");
+document
+.getElementById("collectionCards")
+.style.display="grid";
+document
+.getElementById("collections")
+.scrollIntoView({
+behavior:"smooth"
+});
+}
+/* ================= THEME ================= */
+function toggleTheme(){
+const current=document.documentElement
+.getAttribute("data-theme");
+document.documentElement.setAttribute(
+"data-theme",
+current==="dark" ? "light" : "dark"
+);
+}
+/* ================= SLIDER ================= */
+let currentSlide=0;
+const slides=document.querySelectorAll(".slide");
+const dots=document.querySelectorAll(".dot");
+function goSlide(index){
+slides.forEach(s=>s.classList.remove("active"));
+dots.forEach(d=>d.classList.remove("active"));
+slides[index].classList.add("active");
+dots[index].classList.add("active");
+currentSlide=index;
+}
+setInterval(()=>{
+currentSlide++;
+if(currentSlide>=slides.length){
+currentSlide=0;
+}
+goSlide(currentSlide);
+},5000);
+/* ================= WHATSAPP ================= */
+function sendWhatsApp(){
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const service=document.getElementById("service").value;
+if(!name || !phone || !service){
+showToast("Please fill all details");
+return;
+}
+const message=
+`Hello Shalimar Opticals,
+I would like to book an appointment.
+Name: ${name}
+Phone: ${phone}
+Service: ${service}`;
+const url=
+"https://wa.me/919431166520?text="+
+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+/* ================= TOAST ================= */
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+setTimeout(()=>{
+toast.classList.remove("show");
+},2500);
+}
+/* ================= MOBILE NAV ================= */
+function mobileNav(){
+const menu=document.querySelector(".menu");
+if(menu.style.display==="flex"){
+menu.style.display="";
+}else{
+menu.style.display="flex";
+menu.style.position="absolute";
+menu.style.top="68px";
+menu.style.left="0";
+menu.style.right="0";
+menu.style.padding="20px";
+menu.style.background="var(--bg)";
+menu.style.flexDirection="column";
+menu.style.borderBottom="1px solid var(--border)";
+}
+}
+/* INITIALIZE */
+renderProducts();
+</script>
+</body>
+</html>
